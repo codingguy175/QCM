@@ -1,4 +1,4 @@
-import { quizData } from './data/questions.js';
+import { quizData } from './questions.js';
 
 // ==========================================================================
 // APPLICATION STATE
