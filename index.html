@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfectioQCM DZ - Préparation aux Examens de Médecine & Résidanat</title>
+  <meta name="description" content="Plateforme de QCMs interactifs sur le module de Maladies Infectieuses pour les étudiants en médecine en Algérie. Préparez vos examens et le concours de résidanat.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Style -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background blobs for premium glassmorphic effect -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Main App Shell -->
+  <div class="app-container">
+    
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>InfectioQCM <span>DZ</span></h1>
+          <p>Maladies Infectieuses — Programme National</p>
+        </div>
+      </div>
+      
+      <div class="header-actions">
+        <!-- University Badge & Profile -->
+        <div class="profile-badge" id="profileBadgeBtn">
+          <div class="avatar" id="userAvatar">Dr</div>
+          <div class="profile-info">
+            <span class="user-name" id="headerUserName">Étudiant</span>
+            <span class="user-univ" id="headerUserUniv">Université d'Algérie</span>
+          </div>
+        </div>
+        
+        <!-- Dark Mode Toggle -->
+        <button class="theme-toggle" id="themeToggleBtn" aria-label="Changer de thème">
+          <svg class="sun-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="app-main">
+      
+      <!-- VIEW 1: DASHBOARD (Default) -->
+      <section id="dashboardView" class="view active">
+        <!-- Welcoming Hero & Global Stats -->
+        <div class="welcome-hero glass-panel">
+          <div class="welcome-text">
+            <h2>Bienvenue sur votre espace de révision, <span id="welcomeName">Futur Docteur</span> !</h2>
+            <p>Révisez le module de <strong>Maladies Infectieuses</strong> avec des cas cliniques et QCMs rédigés selon les exigences académiques des Facultés de Médecine d'Algérie.</p>
+          </div>
+          <div class="global-stats">
+            <div class="stat-card">
+              <span class="stat-value" id="statCompleted">0/6</span>
+              <span class="stat-label">Cours Validés</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="statAvgScore">--%</span>
+              <span class="stat-label">Score Moyen</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="statRank">Externe</span>
+              <span class="stat-label">Titre Médical</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode Selectors -->
+        <div class="mode-selectors">
+          <div class="practice-settings glass-panel">
+            <h3>Paramètres de Révision</h3>
+            <div class="settings-row">
+              <label class="toggle-control">
+                <input type="checkbox" id="examModeToggle">
+                <span class="control-indicator"></span>
+                <span class="control-label">Mode Examen Blanc <small>(Temps limité, correction à la fin)</small></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="courses-section">
+          <h3 class="section-title">Choisissez un cours pour débuter les QCMs</h3>
+          <div class="courses-grid" id="coursesGrid">
+            <!-- Dynamically populated via app.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: QUIZ INTERFACE -->
+      <section id="quizView" class="view">
+        <div class="quiz-layout">
+          
+          <!-- Left Sidebar / Stats & Navigation -->
+          <aside class="quiz-sidebar glass-panel">
+            <button class="back-btn" id="exitQuizBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              Retour au tableau de bord
+            </button>
+            
+            <div class="quiz-meta">
+              <h3 id="quizTopicTitle">Sujet du cours</h3>
+              <p class="quiz-subtitle" id="quizQuestionsCount">0 questions</p>
+            </div>
+
+            <!-- Timer / Mode Info -->
+            <div class="timer-card" id="timerCard">
+              <div class="timer-header">
+                <span class="timer-title" id="modeIndicator">Mode Entraînement</span>
+                <span class="timer-clock" id="timerClock">00:00</span>
+              </div>
+              <div class="timer-bar-bg">
+                <div class="timer-bar-fill" id="timerBarFill"></div>
+              </div>
+            </div>
+
+            <!-- Questions navigation dots -->
+            <div class="dots-container-title">Progression de l'épreuve :</div>
+            <div class="nav-dots" id="navDots">
+              <!-- Dynamically populated -->
+            </div>
+
+            <div class="sidebar-footer">
+              <div class="progress-details">
+                <span>Score actuel estimé</span>
+                <strong id="estimatedScore">0 %</strong>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right: Active Question Area -->
+          <div class="question-container glass-panel">
+            <div class="question-header">
+              <span class="question-badge" id="questionBadge">Question 1</span>
+              <span class="question-type" id="questionTypeBadge">Question à choix unique (QCS)</span>
+            </div>
+
+            <!-- The Question Text -->
+            <div class="question-body">
+              <h3 id="questionText">Le texte de la question s'affichera ici...</h3>
+            </div>
+
+            <!-- The Choices -->
+            <div class="options-list" id="optionsList">
+              <!-- Dynamically populated -->
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="question-actions">
+              <button class="btn btn-secondary" id="prevQuestionBtn" disabled>Précédent</button>
+              
+              <!-- Verification button (only in Practice mode) -->
+              <button class="btn btn-primary" id="validateAnswerBtn">Valider la réponse</button>
+              
+              <button class="btn btn-accent" id="nextQuestionBtn" style="display: none;">Suivant</button>
+              <button class="btn btn-success" id="finishQuizBtn" style="display: none;">Terminer l'épreuve</button>
+            </div>
+
+            <!-- Explanation drawer (Practice Mode only, shown after validation) -->
+            <div class="explanation-box" id="explanationBox" style="display: none;">
+              <div class="explanation-header">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <h4>Explication Médicale</h4>
+              </div>
+              <p class="explanation-content" id="explanationText">L'explication médicale apparaîtra ici...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: RESULTS SCREEN -->
+      <section id="resultView" class="view">
+        <div class="result-layout">
+          <!-- Main Result card -->
+          <div class="result-card glass-panel">
+            <div class="success-icon-wrapper">
+              <svg class="success-checkmark" viewBox="0 0 52 52">
+                <circle class="success-checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                <path class="success-checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+              </svg>
+            </div>
+            
+            <h2 id="resultTitle">Épreuve Terminée !</h2>
+            <p class="result-subtitle" id="resultSubtitle">Félicitations pour vos efforts.</p>
+
+            <!-- Score visualization -->
+            <div class="score-display">
+              <div class="circular-progress" id="scoreProgress">
+                <span class="progress-value" id="resultScoreText">0/0</span>
+              </div>
+              <div class="score-percentage" id="resultPercentage">0%</div>
+            </div>
+
+            <!-- Evaluation details -->
+            <div class="evaluation-details">
+              <div class="eval-item">
+                <span class="eval-label">Temps mis</span>
+                <span class="eval-value" id="resultTime">00:00</span>
+              </div>
+              <div class="eval-item">
+                <span class="eval-label">Mentions</span>
+                <span class="eval-value badge" id="resultBadge">Excellent</span>
+              </div>
+              <div class="eval-item">
+                <span class="eval-label">Mode</span>
+                <span class="eval-value" id="resultMode">Entraînement</span>
+              </div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="btnRestartQuiz">Recommencer ce cours</button>
+              <button class="btn btn-secondary" id="btnBackToDashboard">Retour au tableau de bord</button>
+            </div>
+          </div>
+
+          <!-- Question Review (What was wrong) -->
+          <div class="review-card glass-panel">
+            <h3>Correction et revue de l'épreuve</h3>
+            <p>Consultez la correction complète de chaque question ci-dessous.</p>
+            <div class="review-questions-list" id="reviewQuestionsList">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- App Footer -->
+    <footer class="app-footer">
+      <p>&copy; 2026 InfectioQCM DZ — Spécialité Maladies Infectieuses Algérie.</p>
+      <p class="credit">Développé pour les étudiants des facultés d'Alger, Oran, Constantine, et d'Algérie.</p>
+    </footer>
+  </div>
+
+  <!-- PROFILE EDIT MODAL -->
+  <div class="modal-backdrop" id="profileModal" style="display: none;">
+    <div class="modal glass-panel">
+      <div class="modal-header">
+        <h3>Configuration de votre profil</h3>
+        <button class="close-modal-btn" id="closeProfileModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="profileForm">
+          <div class="form-group">
+            <label for="userNameInput">Votre nom / pseudo :</label>
+            <input type="text" id="userNameInput" required placeholder="Ex: Dr. Meriem">
+          </div>
+          <div class="form-group">
+            <label for="userUnivSelect">Votre Faculté de Médecine :</label>
+            <select id="userUnivSelect">
+              <option value="Université d'Alger 1 (Benyoucef Benkhedda)">Faculté d'Alger (Alger 1)</option>
+              <option value="Université d'Oran 1 (Ahmed Ben Bella)">Faculté d'Oran (Oran 1)</option>
+              <option value="Université de Constantine 3 (Salah Boubnider)">Faculté de Constantine (Constantine 3)</option>
+              <option value="Université d'Annaba (Badji Mokhtar)">Faculté d'Annaba</option>
+              <option value="Université de Tizi Ouzou (Mouloud Mammeri)">Faculté de Tizi Ouzou</option>
+              <option value="Université de Sétif 1 (Ferhat Abbas)">Faculté de Sétif</option>
+              <option value="Université de Batna 2 (Mustapha Ben Boulaid)">Faculté de Batna</option>
+              <option value="Université de Tlemcen (Abou Bekr Belkaid)">Faculté de Tlemcen</option>
+              <option value="Université de Sidi Bel Abbès (Djillali Liabes)">Faculté de Sidi Bel Abbès</option>
+              <option value="Université de Béjaïa (Abderrahmane Mira)">Faculté de Béjaïa</option>
+              <option value="Université de Blida 1 (Saad Dahlab)">Faculté de Blida</option>
+              <option value="Autre Faculté / Candidat Libre">Autre Faculté / Résidanat Libre</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Enregistrer les informations</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Javascript entry point -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
